@@ -110,7 +110,7 @@ namespace QuestTracker
                 ImGui.Text($"{overallComplete}/{overallTotal}");
                 ImGui.Separator();
                 ImGui.TableNextColumn();
-                ImGui.Text($"{overallComplete / overallTotal:P2}%");
+                ImGui.Text($"{overallComplete / overallTotal:P2}");
                 ImGui.Separator();
                 ImGui.TableNextRow();
 
@@ -123,7 +123,7 @@ namespace QuestTracker
                         ImGui.TableNextColumn();
                         ImGui.TextDisabled($"{category.NumComplete}/{category.Total}");
                         ImGui.TableNextColumn();
-                        ImGui.TextDisabled($"{category.NumComplete / category.Total:P2}%");
+                        ImGui.TextDisabled($"{category.NumComplete / category.Total:P2}");
                         ImGui.TableNextRow();
                     }
                     else
@@ -133,7 +133,7 @@ namespace QuestTracker
                         ImGui.TableNextColumn();
                         ImGui.Text($"{category.NumComplete}/{category.Total}");
                         ImGui.TableNextColumn();
-                        ImGui.Text($"{category.NumComplete / category.Total:P2}%");
+                        ImGui.Text($"{category.NumComplete / category.Total:P2}");
                         ImGui.TableNextRow();
                     }
                 }
@@ -164,6 +164,10 @@ namespace QuestTracker
                 float spacing = ImGui.GetStyle().ItemSpacing.X;
                 float comboWidth = 400;
 
+                ImGui.SetNextItemWidth(searchBoxWidth);
+                ImGui.InputTextWithHint("##search_input", "Search all quests...", ref searchText, 256);
+                ImGui.Spacing();
+
                 ImGui.SetNextItemWidth(comboWidth);
                 if (ImGui.BeginCombo("##category_dropdown", GetDisplayText(configuration.CategorySelection)))
                 {
@@ -185,12 +189,6 @@ namespace QuestTracker
                     ImGui.EndCombo();
                 }
 
-                // Right-align the search box on the same line
-                ImGui.SameLine(availableWidth - searchBoxWidth);
-                ImGui.SetNextItemWidth(searchBoxWidth);
-                ImGui.InputTextWithHint("##search_input", "Search all quests...", ref searchText, 256);
-
-                ImGui.Spacing();
                 ImGui.SetNextItemWidth(comboWidth);
                 if (ImGui.BeginCombo("##subcategory_dropdown", GetDisplayText(configuration.SubcategorySelection)))
                 {
@@ -403,7 +401,7 @@ namespace QuestTracker
         private void DrawSettingsTab()
         {
             ImGui.BeginChild("##settings_tab", ImGuiHelpers.ScaledVector2(0), true);
-            ImGui.SetNextItemWidth(130);
+            ImGui.SetNextItemWidth(160);
             var displayOption = configuration.DisplayOption;
             string[] displayList = { "Show All", "Show Complete", "Show Incomplete" };
             if (ImGui.BeginCombo("##display_option", displayList[displayOption]))
@@ -427,7 +425,7 @@ namespace QuestTracker
             ImGui.Spacing();
 
             var showCount = configuration.ShowCount;
-            if (ImGui.Checkbox("Show count \"Main Scenario 502/843\"", ref showCount))
+            if (ImGui.Checkbox("Show count in dropdowns (\"Main Scenario 502/843\")", ref showCount))
             {
                 configuration.ShowCount = showCount;
                 configuration.Save();
@@ -436,7 +434,7 @@ namespace QuestTracker
             ImGui.Spacing();
 
             var showPercentage = configuration.ShowPercentage;
-            if (ImGui.Checkbox("Show percentage \"Tribal Quests 32.13%\"", ref showPercentage))
+            if (ImGui.Checkbox("Show percentage in dropdowns (\"Tribal Quests 32.13%\")", ref showPercentage))
             {
                 configuration.ShowPercentage = showPercentage;
                 configuration.Save();
@@ -445,7 +443,7 @@ namespace QuestTracker
             ImGui.Spacing();
 
             var excludeOtherQuests = configuration.ExcludeOtherQuests;
-            if (ImGui.Checkbox("Exclude \'Other Quests\' from Overall", ref excludeOtherQuests))
+            if (ImGui.Checkbox("Exclude \"Other Quests\" from Overall", ref excludeOtherQuests))
             {
                 configuration.ExcludeOtherQuests = excludeOtherQuests;
                 configuration.Save();

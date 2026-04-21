@@ -120,7 +120,7 @@ namespace QuestTracker
                     {
                         if (IsQuestComplete(quest))
                         {
-                            pluginLog.Error($"Quest {quest.Title} {string.Join(" ", quest.Id)} is restricted but completed");
+                            pluginLog.Warning($"Quest {quest.Title} {string.Join(" ", quest.Id)} is restricted but completed");
                         }
 
                         questData.Quests.Remove(quest);
@@ -131,7 +131,7 @@ namespace QuestTracker
                     {
                         if (IsQuestComplete(quest))
                         {
-                            pluginLog.Error($"Quest {quest.Title} {string.Join(" ", quest.Id)} is restricted but completed");
+                            pluginLog.Warning($"Quest {quest.Title} {string.Join(" ", quest.Id)} is restricted but completed");
                         }
 
                         questData.Quests.Remove(quest);
@@ -148,6 +148,10 @@ namespace QuestTracker
                     if ((QuestManager.IsQuestComplete(67001) && (quest.Id.Contains(67002) || quest.Id.Contains(67003))) ||
                         (QuestManager.IsQuestComplete(67002) && (quest.Id.Contains(67001) || quest.Id.Contains(67003))) ||
                         (QuestManager.IsQuestComplete(67003) && (quest.Id.Contains(67001) || quest.Id.Contains(67002))) ||
+                    // ARR "An Ill-conceived Venture"
+                        (QuestManager.IsQuestComplete(66968) && (quest.Id.Contains(66969) || quest.Id.Contains(66970))) ||
+                        (QuestManager.IsQuestComplete(66969) && (quest.Id.Contains(66968) || quest.Id.Contains(66970))) ||
+                        (QuestManager.IsQuestComplete(66970) && (quest.Id.Contains(66968) || quest.Id.Contains(66969))) ||
                     // YorHa "Heads or Tails"
                         (QuestManager.IsQuestComplete(69256) && quest.Id.Contains(69257)) || 
                         (QuestManager.IsQuestComplete(69257) && quest.Id.Contains(69256)) || 
