@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project Sdk="Dalamud.NET.Sdk/14.0.0">
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <PluginVersion>1.1.2.0</PluginVersion>
+    <PluginVersion>1.1.2.1</PluginVersion>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -32,5 +32,9 @@
 
   <ItemGroup>
     <EmbeddedResource Include="data.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Update="DotNet.ReproducibleBuilds" Version="2.0.2" />
   </ItemGroup>
 </Project>
